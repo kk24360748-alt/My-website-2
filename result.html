@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala State Lotteries - Live Ticket Slip</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0fdf4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(20, 83, 45, 0.15);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            border: 1px solid #bbf7d0;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .logo-circle {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            margin-bottom: 8px;
+            background: #ffffff;
+        }
+        .card-header h2 {
+            font-size: 19px;
+            letter-spacing: 0.5px;
+            font-weight: 800;
+        }
+        .live-badge {
+            display: inline-block;
+            background: #ffffff;
+            color: #15803d;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 6px;
+            letter-spacing: 0.8px;
+        }
+        .card-body {
+            padding: 25px 30px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px dashed #bbf7d0;
+            font-size: 15px;
+        }
+        .detail-row:last-of-type {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .detail-value {
+            color: #14532d;
+            font-weight: 700;
+        }
+        .ticket-pill {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+            border: 1px solid #86efac;
+        }
+        .amount-box {
+            background: #f0fdf4;
+            border: 2px solid #16a34a;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .amount-box .detail-label {
+            color: #14532d;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .amount-highlight {
+            color: #15803d;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        .back-btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .back-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .print-btn {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+        .print-btn:hover {
+            background-color: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <img src="FB_IMG_1798008141477.jpg" alt="Kerala Lottery Logo" class="logo-circle">
+        <h2>KERALA LOTTERY TICKET</h2>
+        <span class="live-badge">● LIVE VERIFIED TICKET</span>
+    </div>
+    <div class="card-body">
+        <div class="detail-row">
+            <span class="detail-label">Winner Name</span>
+            <span class="detail-value" id="dispName">-</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Phone Number</span>
+            <span class="detail-value" id="dispPhone">-</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Aadhar Number</span>
+            <span class="detail-value" id="dispAadhar">-</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Ticket Number</span>
+            <span class="ticket-pill" id="dispTicket">-</span>
+        </div>
+
+        <div class="amount-box">
+            <span class="detail-label">Winning Amount</span>
+            <span class="amount-highlight" id="dispAmount">-</span>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn back-btn">← Edit Details</a>
+            <button onclick="window.print()" class="btn print-btn">Print Ticket</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const savedData = localStorage.getItem('submittedDetails');
+
+    if (savedData) {
+        const details = JSON.parse(savedData);
+        document.getElementById('dispName').textContent = details.name;
+        document.getElementById('dispPhone').textContent = details.phone;
+        document.getElementById('dispAadhar').textContent = details.aadhar;
+        document.getElementById('dispTicket').textContent = details.ticket;
+        document.getElementById('dispAmount').textContent = '₹ ' + Number(details.amount).toLocaleString('en-IN');
+    } else {
+        alert('Koi data nahi mila! Pehle form bharein.');
+        window.location.href = 'index.html';
+    }
+</script>
+
+</body>
+</html>
