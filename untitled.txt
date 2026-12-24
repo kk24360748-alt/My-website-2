@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala State Lotteries - Ticket Entry</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0fdf4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(22, 101, 52, 0.08);
+            border-bottom: 4px solid #15803d;
+            width: 100%;
+            max-width: 430px;
+        }
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .brand-logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #15803d;
+        }
+        .brand-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #14532d;
+            letter-spacing: 0.5px;
+            text-align: left;
+        }
+        .brand-subtitle {
+            font-size: 12px;
+            color: #16a34a;
+            font-weight: 600;
+            text-align: left;
+        }
+        .form-container {
+            background: #ffffff;
+            padding: 28px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(20, 83, 45, 0.12);
+            width: 100%;
+            max-width: 430px;
+            border-top: 5px solid #16a34a;
+        }
+        h2 {
+            text-align: center;
+            color: #14532d;
+            font-size: 19px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dcfce7;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #166534;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(22, 163, 74, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+<div class="brand-header">
+    <div class="logo-wrapper">
+        <img src="FB_IMG_1798008141477.jpg" alt="Kerala Lottery Logo" class="brand-logo-img">
+        <div>
+            <div class="brand-title">KERALA LOTTERY TICKET</div>
+            <div class="brand-subtitle">Official Winner & Ticket Verification</div>
+        </div>
+    </div>
+</div>
+
+<div class="form-container">
+    <h2>Enter Ticket & Winner Details</h2>
+    <form id="detailsForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" maxlength="10" required>
+        </div>
+        <div class="form-group">
+            <label for="aadhar">Aadhar Number</label>
+            <input type="text" id="aadhar" placeholder="Enter 12-digit Aadhar number" maxlength="12" required>
+        </div>
+        <div class="form-group">
+            <label for="ticket">Kerala Lottery Ticket Number</label>
+            <input type="text" id="ticket" placeholder="e.g. KL-458920" required>
+        </div>
+        <div class="form-group">
+            <label for="amount">Winning Amount (₹)</label>
+            <input type="number" id="amount" placeholder="Enter winning amount" required>
+        </div>
+        <button type="submit">Proceed to Live Ticket →</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('detailsForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const userDetails = {
+            name: document.getElementById('name').value,
+            phone: document.getElementById('phone').value,
+            aadhar: document.getElementById('aadhar').value,
+            ticket: document.getElementById('ticket').value,
+            amount: document.getElementById('amount').value
+        };
+
+        localStorage.setItem('submittedDetails', JSON.stringify(userDetails));
+        window.location.href = 'result.html';
+    });
+</script>
+
+</body>
+</html>
